@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Family 100 Islami</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Luckiest+Guy&amp;display=swap" rel="stylesheet">
+  <style>
+  html, body { height: 100%; width: 100%; margin: 0; padding: 0; overflow: hidden; box-sizing: border-box; }
+  body { font-family: 'Fredoka', sans-serif; background: #000; }
+  .font-display { font-family: 'Luckiest Guy', cursive; letter-spacing: 1px; }
+  
+  .screen { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+  .screen.active { display: flex; }
+  
+  /* TITLE 3D */
+.title-3d {
+  font-family: 'Luckiest Guy', cursive;
+  letter-spacing: 2px;
+
+  background: linear-gradient(180deg, #fff8dc 0%, #ffd700 50%, #ff8c00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow:
+    0 2px 0 #a16207,
+    0 4px 10px rgba(0,0,0,0.4);
+
+  filter: drop-shadow(0 0 12px rgba(255,200,0,0.5));
+}
+
+/* BUTTON MODERN */
+.play-modern {
+  background: linear-gradient(180deg, #facc15, #f59e0b);
+  border: 3px solid #fff3c4;
+
+  box-shadow:
+    0 8px 20px rgba(255,180,0,0.5),
+    inset 0 2px 0 rgba(255,255,255,0.5);
+
+  transition: all 0.25s ease;
+}
+
+.play-modern:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 12px 30px rgba(255,180,0,0.8);
+}
+
+/* FEATURE CARD */
+.feature-card {
+  background: linear-gradient(180deg, #1e3a8a, #0f172a);
+  border: 2px solid #facc15;
+
+  border-radius: 14px;
+  padding: 14px;
+
+  color: white;
+  text-align: center;
+
+  box-shadow:
+    0 6px 15px rgba(0,0,0,0.5);
+
+  font-weight: bold;
+  font-size: 14px;
+
+  transition: all 0.25s ease;
+}
+
+.feature-card span {
+  display: block;
+  font-size: 11px;
+  color: #cbd5f5;
+  margin-top: 4px;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow:
+    0 12px 25px rgba(255,200,0,0.4);
+}
+  /* START SCREEN */
+  .start-bg {
+    background: radial-gradient(ellipse at top, rgba(255,200,0,0.15), transparent 60%),
+                linear-gradient(135deg, #0a1a4f 0%, #1e3a8a 50%, #3b1e8a 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .start-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 30%, rgba(255,215,0,0.4) 0%, transparent 40%),
+                      radial-gradient(circle at 80% 70%, rgba(255,100,50,0.3) 0%, transparent 40%),
+                      radial-gradient(circle at 50% 50%, rgba(100,200,255,0.15) 0%, transparent 60%);
+  }
+  .start-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+  }
+  
+  .stage-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    background: conic-gradient(from 180deg at 50% 0%, transparent 0deg, rgba(255,220,100,0.25) 10deg, transparent 20deg);
+    filter: blur(20px);
+    pointer-events: none;
+  }
+  
+  .title-glow {
+    text-shadow: 0 0 20px rgba(255,215,0,0.8), 0 0 40px rgba(255,150,0,0.6), 0 4px 0 #b8860b, 0 6px 0 #8b6508, 0 8px 20px rgba(0,0,0,0.5);
+    background: linear-gradient(180deg, #fff9c4 0%, #ffeb3b 40%, #ffc107 70%, #ff9800 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 30px rgba(255,200,0,0.6));
+  }
+  
+  .play-btn {
+    background: linear-gradient(180deg, #ffd54f 0%, #ffa726 50%, #fb8c00 100%);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), inset 0 -4px 0 rgba(0,0,0,0.2), 0 8px 20px rgba(255,140,0,0.5), 0 0 40px rgba(255,180,0,0.4);
+    transition: all 0.2s;
+    border: 3px solid #fff3c4;
+  }
+  .play-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: inset 0 2px 0 rgba(255,255,255,0.6), inset 0 -4px 0 rgba(0,0,0,0.2), 0 12px 30px rgba(255,140,0,0.7), 0 0 60px rgba(255,180,0,0.8); }
+  .play-btn:active { transform: translateY(2px) scale(1.02); }
+  
+  /* GAMEPLAY */
+  .game-bg {
+    background: radial-gradient(ellipse at top, rgba(255,230,100,0.2) 0%, transparent 50%),
+                linear-gradient(180deg, #1e40af 0%, #1e3a8a 50%, #0f1b5e 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .game-bg::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: 20%;
+    width: 60%;
+    height: 80%;
+    background: radial-gradient(ellipse, rgba(255,220,100,0.25) 0%, transparent 70%);
+    filter: blur(30px);
+    pointer-events: none;
+  }
+  
+  .spotlight {
+    position: absolute;
+    width: 200px;
+    height: 400px;
+    background: linear-gradient(180deg, rgba(255,230,150,0.3) 0%, transparent 100%);
+    filter: blur(30px);
+    pointer-events: none;
+  }
+  
+  .round-title {
+    background: linear-gradient(180deg, #fff9c4, #ffd54f, #ff9800);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(255,200,0,0.5);
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+  }
+  
+  .score-box {
+    background: linear-gradient(180deg, #1e3a8a 0%, #0f1b5e 100%);
+    border: 3px solid;
+    border-image: linear-gradient(180deg, #ffd700, #ff8c00) 1;
+    box-shadow: inset 0 0 20px rgba(255,200,0,0.2), 0 0 30px rgba(255,180,0,0.3);
+  }
+  
+  .score-number {
+    font-family: 'Luckiest Guy', cursive;
+    background: linear-gradient(180deg, #fff9c4 0%, #ffd700 40%, #ff9800 80%, #8b6508 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 15px rgba(255,200,0,0.5);
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.5));
+  }
+  
+  .answer-box {
+  background: linear-gradient(180deg, #1e40af 0%, #1e3a8a 100%);
+  border: 3px solid #facc15;
+  border-radius: 14px;
+  box-shadow:
+    0 8px 20px rgba(0,0,0,0.5),
+    inset 0 0 10px rgba(0,0,0,0.3);
+
+  transition: all 0.25s ease;
+  cursor: pointer;
+
+  min-height: 70px;
+  padding: 12px 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.answer-box:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+  
+  .answer-box.revealed {
+  background: linear-gradient(180deg, #ffb300, #ff8f00, #e65100);
+  border-color: #fff3c4;
+}
+  
+  @keyframes flipReveal {
+    0% { transform: rotateX(0deg); }
+    50% { transform: rotateX(90deg); background: #fff; }
+    100% { transform: rotateX(0deg); }
+  }
+  
+  .answer-number {
+    background: linear-gradient(180deg, #fff9c4, #ffd700);
+    color: #1e3a8a;
+    font-family: 'Luckiest Guy', cursive;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    border-radius: 4px;
+  }
+  
+  .strike-x {
+    font-family: 'Luckiest Guy', cursive;
+    color: #fff;
+    background: radial-gradient(circle, #ef4444 0%, #991b1b 100%);
+    text-shadow: 0 0 20px rgba(255,0,0,0.8);
+    box-shadow: 0 0 30px rgba(255,0,0,0.6), inset 0 0 15px rgba(255,255,255,0.3);
+    animation: strikeIn 0.4s ease-out;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  @keyframes strikeIn {
+    0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+    60% { transform: scale(1.3) rotate(10deg); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  
+  .nav-btn {
+    background: linear-gradient(180deg, #3b82f6, #1e3a8a);
+    border: 2px solid #ffd700;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { transform: scale(1.1); box-shadow: 0 6px 15px rgba(255,200,0,0.5); }
+  .nav-btn:active { transform: scale(0.95); }
+  
+  .transfer-btn {
+    background: linear-gradient(180deg, #fbbf24, #f59e0b, #d97706);
+    border: 2px solid #fff3c4;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 2px 0 rgba(255,255,255,0.4);
+    transition: all 0.2s;
+    color: #1e3a8a;
+  }
+  .transfer-btn:hover { transform: scale(1.08); box-shadow: 0 8px 25px rgba(255,180,0,0.6); }
+  .transfer-btn:active { transform: scale(0.95); }
+  .transfer-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  
+  .strike-btn {
+    background: radial-gradient(circle, #dc2626, #7f1d1d);
+    border: 2px solid #fecaca;
+    box-shadow: 0 4px 12px rgba(220,38,38,0.5), inset 0 2px 0 rgba(255,255,255,0.3);
+    transition: all 0.2s;
+  }
+  .strike-btn:hover { transform: scale(1.1); }
+  .strike-btn:active { transform: scale(0.9); }
+  
+  .question-btn {
+    background: linear-gradient(180deg, #10b981, #047857);
+    border: 2px solid #d1fae5;
+    box-shadow: 0 4px 15px rgba(16,185,129,0.5), inset 0 2px 0 rgba(255,255,255,0.3);
+    transition: all 0.2s;
+  }
+  .question-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(16,185,129,0.7); }
+  
+  .crescent {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.15;
+  }
+  
+  .star-twinkle {
+    position: absolute;
+    pointer-events: none;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.3); }
+  }
+  
+  .modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    animation: fadeIn 0.3s;
+  }
+  
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  
+  .question-modal {
+    background: linear-gradient(180deg, #fff 0%, #fef3c7 100%);
+    border: 6px solid #ffd700;
+    box-shadow: 0 0 60px rgba(255,200,0,0.6);
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  
+  @keyframes popIn {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+  }
+  
+  /* FINAL SCREEN */
+  .final-bg {
+    background: radial-gradient(ellipse at center, rgba(255,200,0,0.2) 0%, transparent 60%),
+                linear-gradient(180deg, #1e3a8a 0%, #312e81 50%, #1e1b4b 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .final-logo {
+    background: linear-gradient(180deg, #1e3a8a 0%, #0f1b5e 100%);
+    border: 6px solid;
+    border-image: linear-gradient(180deg, #ffd700, #ff8c00) 1;
+    border-radius: 50%;
+    box-shadow: 0 0 80px rgba(255,200,0,0.6), inset 0 0 40px rgba(255,200,0,0.2);
+  }
+  
+  .marquee-frame {
+    position: relative;
+    padding: 12px;
+  }
+  
+  .marquee-light {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff9c4 0%, #ffd700 50%, #ff8c00 100%);
+    box-shadow: 0 0 15px #ffd700, 0 0 30px rgba(255,200,0,0.6);
+    animation: marqueeBlink 1.5s infinite;
+  }
+  
+  @keyframes marqueeBlink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+  
+  .final-score-num {
+    font-family: 'Luckiest Guy', cursive;
+    background: linear-gradient(180deg, #fff9c4 0%, #ffd700 30%, #ff9800 70%, #8b4513 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 25px rgba(255,200,0,0.7)) drop-shadow(0 4px 6px rgba(0,0,0,0.5));
+  }
+  
+  .final-title-glow {
+    background: linear-gradient(180deg, #fff 0%, #ffa726 50%, #e65100 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 40px rgba(255,140,0,0.8);
+    filter: drop-shadow(0 4px 0 rgba(0,0,0,0.3));
+  }
+  
+  .icon-btn {
+    background: linear-gradient(180deg, #ffd54f, #ff9800);
+    border: 2px solid #fff3c4;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 2px 0 rgba(255,255,255,0.4);
+    transition: all 0.2s;
+  }
+  .icon-btn:hover { transform: scale(1.1); }
+  .icon-btn:active { transform: scale(0.9); }
+  
+  .winner-badge {
+    animation: bounce 1s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(255,200,0,0.5)); }
+    50% { filter: drop-shadow(0 0 40px rgba(255,200,0,0.9)); }
+  }
+  
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -20px;
+    animation: fall linear infinite;
+    pointer-events: none;
+  }
+  @keyframes fall {
+    to { transform: translateY(120vh) rotate(720deg); }
+  }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full">
+  <main id="app" class="relative h-full w-full">
+   <!-- ============ SCREEN 1: START ============ -->
+   <section id="screen-start" class="screen active items-center justify-center start-bg">
+
+  <!-- BACKGROUND EFFECT -->
+  <div class="absolute inset-0 bg-gradient-to-br from-blue-900 via-blue-800 to-purple-900"></div>
+
+  <!-- LIGHT GLOW -->
+  <div class="absolute inset-0 opacity-60">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-yellow-300 blur-[120px] opacity-30"></div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="relative z-10 flex flex-col items-center text-center gap-4">
+
+    <!-- SUBTITLE -->
+    <div class="text-white/80 tracking-widest text-sm font-semibold">
+      SELAMAT DATANG DI
+    </div>
+
+    <!-- TITLE -->
+    <h1 id="startTitle"
+  class="font-display text-5xl md:text-6xl title-3d leading-tight">
+  FAMILY <span class="block text-6xl md:text-7xl">100</span>
+</h1>
+
+    <!-- DIVIDER -->
+    <div class="flex items-center gap-3">
+      <div class="h-[2px] w-12 bg-yellow-400"></div>
+      <div class="text-yellow-400 text-xl">★</div>
+      <div class="h-[2px] w-12 bg-yellow-400"></div>
+    </div>
+
+    <!-- SUB TEXT -->
+    <p id="startSubtitle"
+      class="text-yellow-100 text-lg font-semibold">
+      KUMPULKAN JAWABAN TERBANYAK<br>RAIH NILAI TERTINGGI
+    </p>
+
+    <!-- BUTTON -->
+    <button id="btnPlay"
+      class="play-modern flex items-center gap-3 px-10 py-3 rounded-full text-white font-bold text-lg">
+      <i data-lucide="play" class="w-5 h-5 fill-white"></i>
+      <span id="playBtnText">MULAI BERMAIN</span>
+    </button>
+
+    <!-- INFO -->
+    <p class="text-white/60 text-sm mt-2">
+      5 Ronde • 2 Tim
+    </p>
+
+    
+
+    </div>
+
+  </div>
+
+</section>
+   </section><!-- ============ SCREENS 2-6: ROUNDS ============ -->
+   <section id="screen-round" class="screen flex-col game-bg">
+    <div class="spotlight" style="top:-50px;left:10%;transform:rotate(15deg);"></div>
+    <div class="spotlight" style="top:-50px;right:10%;transform:rotate(-15deg);"></div>
+    <div class="crescent" style="top:5%;right:5%;opacity:0.15;">
+     <svg width="50" height="50" viewbox="0 0 100 100" fill="#ffd700"><path d="M50,10 A40,40 0 1,0 50,90 A30,30 0 1,1 50,10 Z" />
+     </svg>
+    </div>
+    <div class="star-twinkle" style="top:12%;left:5%;">
+     <svg width="14" height="14" viewbox="0 0 24 24" fill="#ffd700"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z" />
+     </svg>
+    </div>
+    <div class="star-twinkle" style="top:70%;right:3%;animation-delay:1s;">
+     <svg width="12" height="12" viewbox="0 0 24 24" fill="#ffd700"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z" />
+     </svg>
+    </div><!-- HEADER -->
+    <header class="relative z-10 flex items-center justify-between px-2 md:px-3 py-0.5 gap-1">
+     <button id="btnPrevRound" class="nav-btn w-8 h-8 md:w-9 md:h-9 rounded-full flex items-center justify-center text-white"> <i data-lucide="chevron-left" class="w-4 h-4"></i> </button>
+     <div class="flex flex-col items-center gap-0.5">
+      <h2 id="roundTitle" class="font-display text-xl md:text-2xl round-title leading-none">RONDE 1</h2>
+      <div class="flex gap-1">
+       <div class="round-dot w-1 h-1 rounded-full bg-yellow-400"></div>
+       <div class="round-dot w-1 h-1 rounded-full bg-white/30"></div>
+       <div class="round-dot w-1 h-1 rounded-full bg-white/30"></div>
+       <div class="round-dot w-1 h-1 rounded-full bg-white/30"></div>
+       <div class="round-dot w-1 h-1 rounded-full bg-white/30"></div>
+      </div>
+     </div><button id="btnNextRound" class="nav-btn w-8 h-8 md:w-9 md:h-9 rounded-full flex items-center justify-center text-white"> <i data-lucide="chevron-right" class="w-4 h-4"></i> </button>
+    </header><!-- SCORE AREA -->
+    <div class="relative z-10 flex items-center justify-center gap-4 px-4 py-4">
+
+      <!-- TIM 1 -->
+      <div class="score-box rounded-xl px-4 py-3 text-center w-40">
+        <div id="team1Name" class="text-yellow-300 font-bold text-sm tracking-wider">
+          TIM 1
+        </div>
+        <div id="team1Score" class="score-number text-3xl leading-none mt-1">
+          0
+        </div>
+      </div>
+
+      <!-- LEFT BUTTON -->
+      <button id="btnTransferLeft"
+        class="transfer-btn w-10 h-10 rounded-full flex items-center justify-center">
+        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+      </button>
+
+      <!-- RONDE -->
+      <div class="score-box rounded-xl px-6 py-4 text-center"
+          style="border-color:#fff3c4; box-shadow:0 0 30px rgba(255,200,0,0.5);">
+        <div class="text-yellow-200 font-bold text-sm tracking-wider">
+          RONDE
+        </div>
+        <div id="roundScore" class="score-number text-4xl leading-none mt-1">
+          0
+        </div>
+      </div>
+
+      <!-- RIGHT BUTTON -->
+      <button id="btnTransferRight"
+        class="transfer-btn w-10 h-10 rounded-full flex items-center justify-center">
+        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+      </button>
+
+      <!-- TIM 2 -->
+      <div class="score-box rounded-xl px-4 py-3 text-center w-40">
+        <div id="team2Name" class="text-yellow-300 font-bold text-sm tracking-wider">
+          TIM 2
+        </div>
+        <div id="team2Score" class="score-number text-3xl leading-none mt-1">
+          0
+        </div>
+      </div>
+
+    </div>
+    </div><!-- STRIKES -->
+    <div class="relative z-10 flex justify-center gap-0.5 py-0.5 min-h-[36px] items-center">
+     <div id="strikeSlots" class="flex gap-0.5"></div>
+    </div><!-- ANSWERS AREA -->
+    <div class="relative z-10 flex-1 flex items-center justify-center px-1 md:px-2 py-0.5 overflow-auto w-full">
+     <div id="answersGrid"
+  class="w-full max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 px-4">
+</div>
+    </div><!-- BOTTOM ACTIONS -->
+    <footer class="relative z-10 flex items-center justify-between px-1 md:px-2 py-0.5 gap-1">
+     <button id="btnHome" class="nav-btn w-8 h-8 rounded-full flex items-center justify-center text-white" title="Menu"> <i data-lucide="home" class="w-4 h-4"></i> </button> <button id="btnQuestion" class="question-btn px-3 py-1 rounded-full text-white font-bold text-xs md:text-sm flex items-center gap-1"> <i data-lucide="hand" class="w-4 h-4"></i> <span>Pertanyaan</span> </button> <button id="btnAddStrike" class="strike-btn w-8 h-8 rounded-full flex items-center justify-center text-white font-display text-lg" title="Jawaban Salah"> X </button>
+    </footer><!-- Question modal -->
+    <div id="questionModal" class="modal-overlay hidden">
+     <div class="question-modal rounded-2xl p-4 md:p-5 max-w-xl mx-4 text-center relative">
+      <button id="btnCloseQuestion" class="absolute top-1 right-1 w-7 h-7 rounded-full bg-red-500 text-white flex items-center justify-center hover:bg-red-600"> <i data-lucide="x" class="w-3.5 h-3.5"></i> </button>
+      <div class="flex justify-center mb-2">
+       <div class="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-300 to-orange-500 flex items-center justify-center shadow-lg">
+        <i data-lucide="help-circle" class="w-6 h-6 text-white"></i>
+       </div>
+      </div>
+      <div class="text-orange-600 font-bold text-xs mb-1 tracking-wider">
+       PERTANYAAN
+      </div>
+      <p id="questionText" class="text-blue-900 text-base md:text-lg font-bold leading-relaxed"></p>
+     </div>
+    </div>
+   </section><!-- ============ SCREEN 7: FINAL ============ -->
+   <section id="screen-final" class="screen flex-col items-center justify-center final-bg px-2 py-2 gap-2">
+    <div class="spotlight" style="top:0;left:20%;transform:rotate(20deg);"></div>
+    <div class="spotlight" style="top:0;right:20%;transform:rotate(-20deg);"></div>
+    <div id="confettiContainer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+    <div class="final-logo w-20 h-20 md:w-24 md:h-24 flex items-center justify-center pulse-glow">
+     <div class="font-display text-center leading-none">
+      <div class="text-yellow-300 text-sm md:text-lg" style="text-shadow:0 2px 0 #8b4513;">
+       FAMILY
+      </div>
+      <div class="text-white text-2xl md:text-3xl" style="text-shadow:0 3px 0 #1e3a8a, 0 0 20px rgba(255,255,255,0.5);">
+       100
+      </div>
+     </div>
+    </div>
+    <h2 id="finalTitle" class="font-display text-3xl md:text-4xl final-title-glow leading-none">NILAI AKHIR</h2>
+    <div class="flex gap-1 md:gap-2 flex-wrap justify-center">
+     <div id="team1FinalWrap" class="marquee-frame relative">
+      <div class="relative bg-gradient-to-b from-blue-800 to-blue-950 rounded-lg px-4 py-2 md:px-5 md:py-3 border-2 border-yellow-400">
+       <div id="team1NameFinal" class="text-yellow-300 font-bold text-center text-xs tracking-wider">
+        TIM 1
+       </div>
+       <div id="team1FinalScore" class="final-score-num text-3xl md:text-4xl leading-none text-center">
+        0
+       </div>
+       <div id="team1Winner" class="hidden winner-badge absolute -top-2 left-1/2 -translate-x-1/2 bg-gradient-to-br from-yellow-300 to-orange-500 text-white font-bold px-2 py-0.5 rounded-full text-xs whitespace-nowrap shadow-lg border border-white">
+        🏆 JUARA
+       </div>
+      </div>
+     </div>
+     <div class="flex items-center font-display text-xl md:text-2xl text-yellow-300" style="text-shadow:0 0 20px rgba(255,200,0,0.8);">
+      VS
+     </div>
+     <div id="team2FinalWrap" class="marquee-frame relative">
+      <div class="relative bg-gradient-to-b from-blue-800 to-blue-950 rounded-lg px-4 py-2 md:px-5 md:py-3 border-2 border-yellow-400">
+       <div id="team2NameFinal" class="text-yellow-300 font-bold text-center text-xs tracking-wider">
+        TIM 2
+       </div>
+       <div id="team2FinalScore" class="final-score-num text-3xl md:text-4xl leading-none text-center">
+        0
+       </div>
+       <div id="team2Winner" class="hidden winner-badge absolute -top-2 left-1/2 -translate-x-1/2 bg-gradient-to-br from-yellow-300 to-orange-500 text-white font-bold px-2 py-0.5 rounded-full text-xs whitespace-nowrap shadow-lg border border-white">
+        🏆 JUARA
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="flex gap-1 items-center">
+     <button id="btnApplause" class="icon-btn w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center" title="Tepuk Tangan"> <span class="text-lg">👏</span> </button> <button id="btnFinalHome" class="icon-btn px-3 py-1 rounded-full text-blue-900 font-bold flex items-center gap-1 text-xs"> <span class="text-lg">😊</span> <span class="hidden md:inline">Menu</span> </button> <button id="btnReset" class="icon-btn px-3 py-1 rounded-full text-blue-900 font-bold flex items-center gap-1 text-xs"> <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> <span class="hidden md:inline">Ulangi</span> </button> <button id="btnBuzz" class="w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center strike-btn text-white font-display text-lg" title="Suara Buzz"> X </button>
+    </div>
+    <p class="text-white/50 text-xs">Alhamdulillah • Terima Kasih Bermain</p>
+   </section>
+  </main>
+  <script>
+  const defaultConfig = {
+    game_title: 'FAMILY 100',
+    game_subtitle: 'KUMPULKAN JAWABAN TERBANYAK\nRAIH NILAI TERTINGGI',
+    team1_name: 'TIM 1',
+    team2_name: 'TIM 2',
+    play_button: 'MULAI BERMAIN',
+    final_title: 'NILAI AKHIR'
+  };
+
+  const ROUNDS = [
+    {
+      question: 'Sebutkan Rukun Islam!',
+      answers: [
+        { text: 'Syahadat', score: 30 },
+        { text: 'Shalat', score: 25 },
+        { text: 'Puasa', score: 18 },
+        { text: 'Zakat', score: 12 },
+        { text: 'Haji', score: 10 },
+        { text: 'Beribadah', score: 3 },
+        { text: 'Berdoa', score: 2 },
+        { text: 'Bersedekah', score: 0 }
+      ]
+    },
+    {
+      question: 'Sebutkan Nama-nama Nabi yang Kamu Ketahui!',
+      answers: [
+        { text: 'Muhammad SAW', score: 28 },
+        { text: 'Adam AS', score: 20 },
+        { text: 'Musa AS', score: 15 },
+        { text: 'Isa AS', score: 12 },
+        { text: 'Ibrahim AS', score: 10 },
+        { text: 'Nuh AS', score: 8 },
+        { text: 'Yusuf AS', score: 5 },
+        { text: 'Sulaiman AS', score: 2 }
+      ]
+    },
+    {
+      question: 'Apa yang Dilakukan Umat Muslim di Bulan Ramadhan?',
+      answers: [
+        { text: 'Puasa', score: 32 },
+        { text: 'Tarawih', score: 22 },
+        { text: 'Sahur', score: 16 },
+        { text: 'Buka Puasa', score: 12 },
+        { text: 'Baca Al-Quran', score: 8 },
+        { text: 'Itikaf', score: 5 },
+        { text: 'Sedekah', score: 3 },
+        { text: 'Zakat Fitrah', score: 2 }
+      ]
+    },
+    {
+      question: 'Sebutkan Tempat Ibadah Umat Muslim!',
+      answers: [
+        { text: 'Masjid', score: 35 },
+        { text: 'Musholla', score: 25 },
+        { text: 'Surau', score: 15 },
+        { text: 'Ka\'bah', score: 10 },
+        { text: 'Rumah', score: 7 },
+        { text: 'Langgar', score: 5 },
+        { text: 'Madrasah', score: 2 },
+        { text: 'Pesantren', score: 1 }
+      ]
+    },
+    {
+      question: 'Sebutkan Akhlak Terpuji dalam Islam!',
+      answers: [
+        { text: 'Jujur', score: 30 },
+        { text: 'Sabar', score: 22 },
+        { text: 'Tolong Menolong', score: 16 },
+        { text: 'Sopan Santun', score: 12 },
+        { text: 'Pemaaf', score: 8 },
+        { text: 'Dermawan', score: 6 },
+        { text: 'Rendah Hati', score: 4 },
+        { text: 'Amanah', score: 2 }
+      ]
+    }
+  ];
+
+  const state = {
+    currentScreen: 'start',
+    currentRound: 0,
+    score_team1: 0,
+    score_team2: 0,
+    score_round: 0,
+    rounds: ROUNDS.map(() => ({
+      revealed: new Array(8).fill(false),
+      strikes: 0,
+      transferred: false
+    }))
+  };
+
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (!audioCtx) {
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playTone(freq, duration, type='sine', volume=0.2) {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(volume, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + duration);
+  }
+
+  function playReveal() { playTone(880, 0.15, 'sine', 0.25); setTimeout(() => playTone(1320, 0.2, 'sine', 0.25), 80); }
+  function playBuzz() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(180, ctx.currentTime);
+    osc.frequency.linearRampToValueAtTime(120, ctx.currentTime + 0.5);
+    gain.gain.setValueAtTime(0.25, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.5);
+  }
+  function playClick() { playTone(600, 0.08, 'square', 0.1); }
+  function playTransfer() {
+    playTone(523, 0.1, 'triangle', 0.2);
+    setTimeout(() => playTone(659, 0.1, 'triangle', 0.2), 80);
+    setTimeout(() => playTone(784, 0.2, 'triangle', 0.2), 160);
+  }
+  function playApplause() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const duration = 2.5;
+    const bufferSize = ctx.sampleRate * duration;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      const t = i / ctx.sampleRate;
+      const envelope = Math.exp(-((t % 0.08) * 30)) * (1 - t / duration);
+      data[i] = (Math.random() * 2 - 1) * envelope * 0.5;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 2000;
+    const gain = ctx.createGain();
+    gain.gain.value = 0.4;
+    src.connect(filter).connect(gain).connect(ctx.destination);
+    src.start();
+  }
+  function playFanfare() {
+    const notes = [523, 659, 784, 1047];
+    notes.forEach((n, i) => setTimeout(() => playTone(n, 0.2, 'triangle', 0.25), i * 120));
+  }
+
+  function showScreen(name) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    if (name === 'start') document.getElementById('screen-start').classList.add('active');
+    else if (name === 'round') document.getElementById('screen-round').classList.add('active');
+    else if (name === 'final') document.getElementById('screen-final').classList.add('active');
+    state.currentScreen = name;
+  }
+
+  function renderRound() {
+  const roundIdx = state.currentRound;
+  const round = ROUNDS[roundIdx];
+  const rState = state.rounds[roundIdx];
+  
+  document.getElementById('roundTitle').textContent = `RONDE ${roundIdx + 1}`;
+  
+  document.querySelectorAll('.round-dot').forEach((dot, i) => {
+    dot.className = 'round-dot w-1.5 h-1.5 rounded-full ' + 
+      (i === roundIdx ? 'bg-yellow-400' : 'bg-white/30');
+  });
+  
+  document.getElementById('team1Score').textContent = state.score_team1;
+  document.getElementById('team2Score').textContent = state.score_team2;
+  
+  let roundTotal = 0;
+
+  // LOGIKA BARU: tidak lagi dibatasi oleh strike
+  if (!rState.transferred) {
+    round.answers.forEach((a, i) => { 
+      if (rState.revealed[i]) roundTotal += a.score; 
+    });
+  }
+
+  state.score_round = roundTotal;
+  document.getElementById('roundScore').textContent = roundTotal;
+  
+  renderStrikes();
+  renderAnswers();
+  document.getElementById('questionText').textContent = round.question;
+  
+  document.getElementById('btnTransferLeft').disabled = roundTotal === 0;
+  document.getElementById('btnTransferRight').disabled = roundTotal === 0;
+  document.getElementById('btnPrevRound').style.opacity = roundIdx === 0 ? '0.4' : '1';
+}
+
+  function renderStrikes() {
+    const container = document.getElementById('strikeSlots');
+    const strikes = state.rounds[state.currentRound].strikes;
+    container.innerHTML = '';
+    for (let i = 0; i < strikes; i++) {
+      const x = document.createElement('div');
+      x.className = 'strike-x w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center text-2xl md:text-3xl';
+      x.textContent = 'X';
+      container.appendChild(x);
+    }
+  }
+
+  function renderAnswers() {
+    const roundIdx = state.currentRound;
+    const round = ROUNDS[roundIdx];
+    const rState = state.rounds[roundIdx];
+    const grid = document.getElementById('answersGrid');
+    grid.innerHTML = '';
+    
+    round.answers.forEach((answer, i) => {
+      const box = document.createElement('div');
+      box.className = 'answer-box rounded-lg';
+      if (rState.revealed[i]) box.classList.add('revealed');
+      
+      const num = document.createElement('div');
+      num.className = 'answer-number';
+      num.textContent = i + 1;
+      
+      const text = document.createElement('div');
+      text.className = 'font-bold text-sm md:text-base flex-1 min-w-0 truncate';
+      text.style.color = rState.revealed[i] ? '#fff' : 'transparent';
+      text.style.textShadow = rState.revealed[i] ? '0 2px 4px rgba(0,0,0,0.4)' : 'none';
+      text.textContent = rState.revealed[i] ? answer.text : '???';
+      
+      const score = document.createElement('div');
+      score.className = 'font-display text-lg md:text-xl shrink-0';
+      score.style.color = rState.revealed[i] ? '#fff' : '#ffd700';
+      score.style.textShadow = '0 2px 4px rgba(0,0,0,0.4)';
+      score.textContent = rState.revealed[i] ? answer.score : '';
+      
+      box.appendChild(num);
+      box.appendChild(text);
+      box.appendChild(score);
+      box.addEventListener('click', () => revealAnswer(i));
+      grid.appendChild(box);
+    });
+  }
+
+  function revealAnswer(idx) {
+    const rState = state.rounds[state.currentRound];
+    if (rState.revealed[idx]) return;
+    rState.revealed[idx] = true;
+    playReveal();
+    renderRound();
+  }
+
+function addStrike() {
+  const rState = state.rounds[state.currentRound];
+
+  // Jika sudah 3, reset ke 1
+  if (rState.strikes === 3) {
+    rState.strikes = 1;
+  } else {
+    rState.strikes++;
+  }
+
+  playBuzz();
+  renderStrikes();
+}
+
+  function transferScore(toTeam) {
+    const rState = state.rounds[state.currentRound];
+    if (state.score_round === 0 || rState.transferred) return;
+    if (toTeam === 1) state.score_team1 += state.score_round;
+    else state.score_team2 += state.score_round;
+    rState.transferred = true;
+    state.score_round = 0;
+    playTransfer();
+    renderRound();
+  }
+
+  function goToRound(idx) {
+    if (idx < 0) { showScreen('start'); return; }
+    if (idx >= ROUNDS.length) { showFinal(); return; }
+    state.currentRound = idx;
+    showScreen('round');
+    renderRound();
+  }
+
+  function showFinal() {
+    showScreen('final');
+    document.getElementById('team1FinalScore').textContent = state.score_team1;
+    document.getElementById('team2FinalScore').textContent = state.score_team2;
+    document.getElementById('team1Winner').classList.add('hidden');
+    document.getElementById('team2Winner').classList.add('hidden');
+    if (state.score_team1 > state.score_team2) {
+      document.getElementById('team1Winner').classList.remove('hidden');
+    } else if (state.score_team2 > state.score_team1) {
+      document.getElementById('team2Winner').classList.remove('hidden');
+    }
+    renderMarqueeLights();
+    playFanfare();
+    setTimeout(() => playApplause(), 500);
+    launchConfetti();
+  }
+
+  function renderMarqueeLights() {
+    ['team1FinalWrap', 'team2FinalWrap'].forEach(id => {
+      const wrap = document.getElementById(id);
+      wrap.querySelectorAll('.marquee-light').forEach(l => l.remove());
+      const positions = [
+        {top:'-6px',left:'10%'},{top:'-6px',left:'30%'},{top:'-6px',left:'50%'},{top:'-6px',left:'70%'},{top:'-6px',left:'90%'},
+        {bottom:'-6px',left:'10%'},{bottom:'-6px',left:'30%'},{bottom:'-6px',left:'50%'},{bottom:'-6px',left:'70%'},{bottom:'-6px',left:'90%'},
+        {top:'20%',left:'-6px'},{top:'50%',left:'-6px'},{top:'80%',left:'-6px'},
+        {top:'20%',right:'-6px'},{top:'50%',right:'-6px'},{top:'80%',right:'-6px'}
+      ];
+      positions.forEach((pos, i) => {
+        const light = document.createElement('div');
+        light.className = 'marquee-light';
+        Object.assign(light.style, pos);
+        light.style.animationDelay = (i * 0.1) + 's';
+        wrap.appendChild(light);
+      });
+    });
+  }
+
+  function launchConfetti() {
+    const container = document.getElementById('confettiContainer');
+    container.innerHTML = '';
+    const colors = ['#ffd700','#ff8c00','#ffffff','#3b82f6','#ef4444','#10b981'];
+    for (let i = 0; i < 50; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + '%';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = (3 + Math.random() * 3) + 's';
+      c.style.animationDelay = Math.random() * 2 + 's';
+      c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      container.appendChild(c);
+    }
+  }
+
+  function resetGame() {
+    state.currentRound = 0;
+    state.score_team1 = 0;
+    state.score_team2 = 0;
+    state.score_round = 0;
+    state.rounds = ROUNDS.map(() => ({
+      revealed: new Array(8).fill(false),
+      strikes: 0,
+      transferred: false
+    }));
+  }
+
+  // EVENT LISTENERS
+  document.getElementById('btnPlay').addEventListener('click', () => {
+    playClick();
+    getAudioCtx();
+    resetGame();
+    goToRound(0);
+  });
+
+  document.getElementById('btnPrevRound').addEventListener('click', () => {
+    playClick();
+    goToRound(state.currentRound - 1);
+  });
+
+  document.getElementById('btnNextRound').addEventListener('click', () => {
+    playClick();
+    goToRound(state.currentRound + 1);
+  });
+
+  document.getElementById('btnTransferLeft').addEventListener('click', () => transferScore(1));
+  document.getElementById('btnTransferRight').addEventListener('click', () => transferScore(2));
+  document.getElementById('btnAddStrike').addEventListener('click', addStrike);
+
+  document.getElementById('btnQuestion').addEventListener('click', () => {
+    playClick();
+    document.getElementById('questionModal').classList.remove('hidden');
+  });
+
+  document.getElementById('btnCloseQuestion').addEventListener('click', () => {
+    document.getElementById('questionModal').classList.add('hidden');
+  });
+
+  document.getElementById('questionModal').addEventListener('click', (e) => {
+    if (e.target.id === 'questionModal') {
+      document.getElementById('questionModal').classList.add('hidden');
+    }
+  });
+
+  document.getElementById('btnHome').addEventListener('click', () => {
+    playClick();
+    showScreen('start');
+  });
+
+  document.getElementById('btnApplause').addEventListener('click', playApplause);
+  document.getElementById('btnBuzz').addEventListener('click', playBuzz);
+  document.getElementById('btnFinalHome').addEventListener('click', () => {
+    playClick();
+    showScreen('start');
+  });
+
+  document.getElementById('btnReset').addEventListener('click', () => {
+    playClick();
+    resetGame();
+    goToRound(0);
+  });
+
+  // ELEMENT SDK
+  function applyConfig(config) {
+    const c = { ...defaultConfig, ...config };
+    document.getElementById('startTitle').textContent = c.game_title;
+    document.getElementById('startSubtitle').textContent = c.game_subtitle;
+    document.getElementById('playBtnText').textContent = c.play_button;
+    document.getElementById('team1Name').textContent = c.team1_name;
+    document.getElementById('team2Name').textContent = c.team2_name;
+    document.getElementById('team1NameFinal').textContent = c.team1_name;
+    document.getElementById('team2NameFinal').textContent = c.team2_name;
+    document.getElementById('finalTitle').textContent = c.final_title;
+  }
+
+  if (window.elementSdk) {
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => applyConfig(config),
+      mapToCapabilities: () => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (config) => {
+        const c = { ...defaultConfig, ...config };
+        return new Map([
+          ['game_title', c.game_title],
+          ['game_subtitle', c.game_subtitle],
+          ['team1_name', c.team1_name],
+          ['team2_name', c.team2_name],
+          ['play_button', c.play_button],
+          ['final_title', c.final_title]
+        ]);
+      }
+    });
+  }
+
+  applyConfig(defaultConfig);
+  lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f5183e51310a6d7',t:'MTc3NzY2NzEyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
