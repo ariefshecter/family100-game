@@ -312,16 +312,23 @@
   }
   
   .modal-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(0,0,0,0.8);
-    backdrop-filter: blur(8px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 50;
-    animation: fadeIn 0.3s;
-  }
+  position: fixed; /* PERBAIKAN UTAMA */
+  inset: 0;
+
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(8px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999;
+
+  padding: 20px;
+  overflow-y: auto;
+
+  animation: fadeIn 0.3s;
+}
   
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   
@@ -570,7 +577,7 @@
     </div><!-- ANSWERS AREA -->
     <div class="relative z-10 flex-1 flex items-center justify-center px-1 md:px-2 py-0.5 overflow-auto w-full">
      <div id="answersGrid"
-  class="w-full max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 px-4">
+  class="w-full max-w-5xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 px-4">
 </div>
     </div><!-- BOTTOM ACTIONS -->
     <footer class="relative z-10 flex items-center justify-between px-1 md:px-2 py-0.5 gap-1">
@@ -670,72 +677,62 @@
   };
 
   const ROUNDS = [
-    {
-      question: 'Sebutkan Rukun Islam!',
-      answers: [
-        { text: 'Syahadat', score: 30 },
-        { text: 'Shalat', score: 25 },
-        { text: 'Puasa', score: 18 },
-        { text: 'Zakat', score: 12 },
-        { text: 'Haji', score: 10 },
-        { text: 'Beribadah', score: 3 },
-        { text: 'Berdoa', score: 2 },
-        { text: 'Bersedekah', score: 0 }
-      ]
-    },
-    {
-      question: 'Sebutkan Nama-nama Nabi yang Kamu Ketahui!',
-      answers: [
-        { text: 'Muhammad SAW', score: 28 },
-        { text: 'Adam AS', score: 20 },
-        { text: 'Musa AS', score: 15 },
-        { text: 'Isa AS', score: 12 },
-        { text: 'Ibrahim AS', score: 10 },
-        { text: 'Nuh AS', score: 8 },
-        { text: 'Yusuf AS', score: 5 },
-        { text: 'Sulaiman AS', score: 2 }
-      ]
-    },
-    {
-      question: 'Apa yang Dilakukan Umat Muslim di Bulan Ramadhan?',
-      answers: [
-        { text: 'Puasa', score: 32 },
-        { text: 'Tarawih', score: 22 },
-        { text: 'Sahur', score: 16 },
-        { text: 'Buka Puasa', score: 12 },
-        { text: 'Baca Al-Quran', score: 8 },
-        { text: 'Itikaf', score: 5 },
-        { text: 'Sedekah', score: 3 },
-        { text: 'Zakat Fitrah', score: 2 }
-      ]
-    },
-    {
-      question: 'Sebutkan Tempat Ibadah Umat Muslim!',
-      answers: [
-        { text: 'Masjid', score: 35 },
-        { text: 'Musholla', score: 25 },
-        { text: 'Surau', score: 15 },
-        { text: 'Ka\'bah', score: 10 },
-        { text: 'Rumah', score: 7 },
-        { text: 'Langgar', score: 5 },
-        { text: 'Madrasah', score: 2 },
-        { text: 'Pesantren', score: 1 }
-      ]
-    },
-    {
-      question: 'Sebutkan Akhlak Terpuji dalam Islam!',
-      answers: [
-        { text: 'Jujur', score: 30 },
-        { text: 'Sabar', score: 22 },
-        { text: 'Tolong Menolong', score: 16 },
-        { text: 'Sopan Santun', score: 12 },
-        { text: 'Pemaaf', score: 8 },
-        { text: 'Dermawan', score: 6 },
-        { text: 'Rendah Hati', score: 4 },
-        { text: 'Amanah', score: 2 }
-      ]
-    }
-  ];
+  {
+    question: 'Tantangan apa saja yang dialami oleh Nabi Muhammad saat berdakwah pada zamannya?',
+    answers: [
+      { text: 'Penyiksaan', score: 30 },
+      { text: 'Dihina', score: 20 },
+      { text: 'Difitnah', score: 15 },
+      { text: 'Dimusuhi', score: 13 },
+      { text: 'Diboikot', score: 12 },
+      { text: 'Diperangi', score: 10 }
+    ]
+  },
+  {
+    question: 'Apa saja hal yang harus dimiliki oleh seorang pencari ilmu?',
+    answers: [
+      { text: 'Niat ikhlas karena Allah', score: 30 },
+      { text: 'Semangat & kesungguhan', score: 20 },
+      { text: 'Sabar & tidak mudah menyerah', score: 15 },
+      { text: 'Rasa ingin tahu tinggi', score: 13 },
+      { text: 'Adab / menghormati guru', score: 12 },
+      { text: 'Memiliki guru yang jelas', score: 10 }
+    ]
+  },
+  {
+    question: 'Apa saja adab dalam mencari ilmu menurut kamu?',
+    answers: [
+      { text: 'Menghormati guru', score: 30 },
+      { text: 'Mendengarkan dengan baik', score: 20 },
+      { text: 'Niat ikhlas karena Allah', score: 15 },
+      { text: 'Sopan santun', score: 13 },
+      { text: 'Rendah hati', score: 12 },
+      { text: 'Fokus / tidak mengobrol', score: 10 }
+    ]
+  },
+  {
+    question: 'Apa yang kamu lakukan saat pertama kali melihat temanmu tertimpa musibah?',
+    answers: [
+      { text: 'Menolong / membantu', score: 30 },
+      { text: 'Mendoakan', score: 20 },
+      { text: 'Mengucapkan istirja’', score: 15 },
+      { text: 'Memberi dukungan', score: 13 },
+      { text: 'Memastikan kondisi', score: 12 },
+      { text: 'Memberi bantuan sesuai kemampuan', score: 10 }
+    ]
+  },
+  {
+    question: 'Apa yang harus dilakukan untuk menjaga keimanan dalam hati?',
+    answers: [
+      { text: 'Sholat & ibadah', score: 30 },
+      { text: 'Berdoa & berdzikir', score: 20 },
+      { text: 'Membaca Al-Qur’an', score: 15 },
+      { text: 'Menjauhi larangan Allah', score: 13 },
+      { text: 'Menjaga niat & bersyukur', score: 12 },
+      { text: 'Bergaul dengan orang baik', score: 10 }
+    ]
+  }
+];
 
   const state = {
     currentScreen: 'start',
@@ -744,7 +741,7 @@
     score_team2: 0,
     score_round: 0,
     rounds: ROUNDS.map(() => ({
-      revealed: new Array(8).fill(false),
+      revealed: new Array(6).fill(false),
       strikes: 0,
       transferred: false
     }))
@@ -1027,7 +1024,7 @@ function resetStrikeManual() {
     state.score_team2 = 0;
     state.score_round = 0;
     state.rounds = ROUNDS.map(() => ({
-      revealed: new Array(8).fill(false),
+      revealed: new Array(6).fill(false),
       strikes: 0,
       transferred: false
     }));
