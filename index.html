@@ -574,8 +574,24 @@
 </div>
     </div><!-- BOTTOM ACTIONS -->
     <footer class="relative z-10 flex items-center justify-between px-1 md:px-2 py-0.5 gap-1">
-     <button id="btnHome" class="nav-btn w-8 h-8 rounded-full flex items-center justify-center text-white" title="Menu"> <i data-lucide="home" class="w-4 h-4"></i> </button> <button id="btnQuestion" class="question-btn px-3 py-1 rounded-full text-white font-bold text-xs md:text-sm flex items-center gap-1"> <i data-lucide="hand" class="w-4 h-4"></i> <span>Pertanyaan</span> </button> <button id="btnAddStrike" class="strike-btn w-8 h-8 rounded-full flex items-center justify-center text-white font-display text-lg" title="Jawaban Salah"> X </button>
-    </footer><!-- Question modal -->
+     <button id="btnHome" class="nav-btn w-8 h-8 rounded-full flex items-center justify-center text-white" title="Menu"> <i data-lucide="home" class="w-4 h-4"></i> </button> <button id="btnQuestion" class="question-btn px-3 py-1 rounded-full text-white font-bold text-xs md:text-sm flex items-center gap-1"> <i data-lucide="hand" class="w-4 h-4"></i> <span>Pertanyaan</span> </button> 
+     <div class="flex items-center gap-2">
+
+  <!-- Tombol Tambah Strike -->
+  <button id="btnAddStrike"
+    class="strike-btn w-8 h-8 rounded-full flex items-center justify-center text-white font-display text-lg"
+    title="Jawaban Salah">
+    X
+  </button>
+
+  <!-- Tombol Reset Strike -->
+  <button id="btnResetStrike"
+    class="nav-btn w-8 h-8 rounded-full flex items-center justify-center text-white"
+    title="Reset Strike">
+    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+  </button>
+
+</div>
     <div id="questionModal" class="modal-overlay hidden">
      <div class="question-modal rounded-2xl p-4 md:p-5 max-w-xl mx-4 text-center relative">
       <button id="btnCloseQuestion" class="absolute top-1 right-1 w-7 h-7 rounded-full bg-red-500 text-white flex items-center justify-center hover:bg-red-600"> <i data-lucide="x" class="w-3.5 h-3.5"></i> </button>
@@ -919,6 +935,20 @@ function addStrike() {
   renderStrikes();
 }
 
+  function resetStrikeManual() {
+  const rState = state.rounds[state.currentRound];
+
+  rState.strikes = 0; // reset total
+  renderStrikes();
+}
+
+function resetStrikeManual() {
+  const rState = state.rounds[state.currentRound];
+
+  rState.strikes = 0; // reset total
+  renderStrikes();
+}
+
   function transferScore(toTeam) {
     const rState = state.rounds[state.currentRound];
     if (state.score_round === 0 || rState.transferred) return;
@@ -1023,7 +1053,15 @@ function addStrike() {
 
   document.getElementById('btnTransferLeft').addEventListener('click', () => transferScore(1));
   document.getElementById('btnTransferRight').addEventListener('click', () => transferScore(2));
-  document.getElementById('btnAddStrike').addEventListener('click', addStrike);
+  const strikeBtn = document.getElementById('btnAddStrike');
+
+// Klik biasa → tambah strike (dengan logika auto reset)
+strikeBtn.addEventListener('click', addStrike);
+
+// Double klik → reset manual
+strikeBtn.addEventListener('dblclick', () => {
+  resetStrikeManual();
+});
 
   document.getElementById('btnQuestion').addEventListener('click', () => {
     playClick();
@@ -1057,7 +1095,11 @@ function addStrike() {
     resetGame();
     goToRound(0);
   });
-
+  document.getElementById('btnResetStrike')
+  .addEventListener('click', () => {
+    playClick();
+    resetStrikeManual();
+  });
   // ELEMENT SDK
   function applyConfig(config) {
     const c = { ...defaultConfig, ...config };
